@@ -687,7 +687,7 @@ spinbutton:not(.vertical) entry {
 
 spinbutton:not(.vertical):dir(ltr) entry,
 spinbutton:not(.vertical):dir(rtl) button.up {
-  border-radius: 3px 0 0 3px; }
+  border-radius: 8px 0 0 8px; }
 
 spinbutton:not(.vertical) > button + button {
   border-left-style: none; }
@@ -2278,7 +2278,8 @@ levelbar block.full {
 
 levelbar block.empty {
   background-color: #404040;
-  border-color: #404040; }
+  border-color: #404040;
+  border-radius: 99px; }
 
 frame > border,
 .frame {
@@ -4015,29 +4016,42 @@ toolbar .linked:not(.vertical) {
   padding: 2px;
 }
 
-toolbar stackswitcher > *,
-toolbar .linked:not(.vertical) > button {
-  border-radius: 6px;
+/* Every segment is a full pill. Mixed radii such as "99px 6px 6px 99px" don't work:
+ * when the radii on one side add up to more than its length, GTK scales all four
+ * corners down together, so the 6px ones end up square. */
+toolbar stackswitcher > * {
+  border-radius: 99px;
   background-clip: padding-box;
-  margin: 0 1px;
   border: none;
   box-shadow: none;
 }
 
+/* .linked is repeated to outrank the 3px primary-toolbar button rules above. */
+toolbar .linked.linked.linked.linked.linked.linked:not(.vertical) > button,
+toolbar .linked.linked.linked.linked.linked.linked:not(.vertical) > entry {
+  border-radius: 99px;
+  background-clip: padding-box;
+  border: none;
+  box-shadow: none;
+}
+
+toolbar stackswitcher > *,
+toolbar .linked:not(.vertical) > button {
+  margin: 0 1px;
+}
+
 toolbar stackswitcher > *:first-child,
 toolbar .linked:not(.vertical) > button:first-child {
-  border-radius: 99px 6px 6px 99px;
   margin-left: 0;
 }
 
 toolbar stackswitcher > *:last-child,
 toolbar .linked:not(.vertical) > button:last-child {
-  border-radius: 6px 99px 99px 6px;
   margin-right: 0;
 }
 
 toolbar stackswitcher > *:not(:checked):not(:hover),
-toolbar .linked:not(.vertical) > button:not(:checked):not(:hover) {
+toolbar .linked.linked.linked:not(.vertical) > button:not(:checked):not(:hover) {
   background-color: transparent;
   background-image: none;
 }

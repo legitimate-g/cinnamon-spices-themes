@@ -604,18 +604,14 @@ StScrollView StScrollBar {
   spacing: 16px; }
 
 .thumbnail-scroll-gradient-left {
-  border-radius-topright: 0px;
-  border-radius-bottomright: 0px;
-  border-radius: 24px;
+  border-radius: 16px 0px 0px 16px;
   width: 60px;
   background-gradient-direction: horizontal;
   background-gradient-start: #333333;
   background-gradient-end: rgba(51, 51, 51, 0); }
 
 .thumbnail-scroll-gradient-right {
-  border-radius-topleft: 0px;
-  border-radius-bottomleft: 0px;
-  border-radius: 24px;
+  border-radius: 0px 16px 16px 0px;
   width: 60px;
   background-gradient-direction: horizontal;
   background-gradient-start: rgba(51, 51, 51, 0);
@@ -1717,11 +1713,6 @@ StScrollView StScrollBar {
 #panel.panel-top #panelRight .applet-box {
   padding-left: 9px;
   padding-right: 9px; }
-
-/* Add breathing room below the workspace thumbnail preview instead of squishing the pill */
-.expo-workspace-thumbnail-frame {
-    margin-bottom: 10px;
-}
 
 /* Smoked-glass pill styling for Expo workspace labels & panel workspace buttons */
 .expo-workspaces-name-entry,

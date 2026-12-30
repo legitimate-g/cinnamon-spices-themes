@@ -277,10 +277,8 @@ spinbutton button:hover {
   border-radius: 99px;
 }
 
-.linked:not(.vertical) > togglebutton:not(:first-child):not(:last-child),
-.linked:not(.vertical) > togglebutton:checked:not(:first-child):not(:last-child),
-.linked:not(.vertical) > button:not(:first-child):not(:last-child),
-.linked:not(.vertical) > button:checked:not(:first-child):not(:last-child) {
+.linked:not(.vertical) > togglebutton:not(:checked):not(:first-child):not(:last-child),
+.linked:not(.vertical) > button:not(:checked):not(:first-child):not(:last-child) {
   border-radius: 0;
 }
 
@@ -472,19 +470,19 @@ stackswitcher > togglebutton:checked,
 
 .linked.vertical > :first-child,
 .linked.vertical > :first-child > button {
-  border-top-left-radius: 99px;
-  border-top-right-radius: 99px;
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
 }
 
 .linked.vertical > :last-child,
 .linked.vertical > :last-child > button {
-  border-bottom-left-radius: 99px;
-  border-bottom-right-radius: 99px;
+  border-bottom-left-radius: 8px;
+  border-bottom-right-radius: 8px;
 }
 
 .linked.vertical > :only-child,
 .linked.vertical > :only-child > button {
-  border-radius: 99px;
+  border-radius: 8px;
 }
 
 /* --------------------------------------------------------------------------
@@ -693,7 +691,7 @@ list > row:selected,
 .card list,
 .card listview,
 preferencesgroup > box,
-boxed-list {
+.boxed-list {
   background-color: @card_bg_color;
   color: @card_fg_color;
   border: 1px solid #292929;
@@ -1025,7 +1023,7 @@ toolbar button,
  * ========================================================================== */
 
 /* Generic contiguous groups: inner items stay square; only the two ends round. */
-.linked.horizontal > *:not(:first-child):not(:last-child),
+.linked.horizontal > *:not(:checked):not(:first-child):not(:last-child),
 .linked.vertical > *:not(:first-child):not(:last-child) {
   border-radius: 0;
 }
@@ -1035,13 +1033,13 @@ toolbar button,
   border-radius: 0;
 }
 
-/* Re-assert pill treatment for active/selected controls after group geometry. */
-.linked > button:checked,
-.linked > togglebutton:checked,
+/* Re-assert pill treatment for selected controls after group geometry. Vertical
+ * groups keep their flat seams: a stacked pill would leave notches between rows.
+ * stackswitcher is itself .linked, so it needs to outrank :first/:last-child. */
 .linked.horizontal > button:checked,
 .linked.horizontal > togglebutton:checked,
-.linked.vertical > button:checked,
-.linked.vertical > togglebutton:checked {
+stackswitcher.linked:not(.vertical) > button:checked,
+stackswitcher.linked:not(.vertical) > togglebutton:checked {
   border-radius: 99px;
 }
 
@@ -1081,6 +1079,22 @@ list > row:only-child,
 preferencesgroup > box > row:only-child,
 .preferences-group > box > row:only-child {
   border-radius: 8px;
+}
+
+/* Rows in a 12px card with a 1px border need its 11px inner radius, or they
+ * poke out of the card's corners. */
+.boxed-list > row:first-child,
+.card list > row:first-child,
+preferencesgroup > box > row:first-child {
+  border-top-left-radius: 11px;
+  border-top-right-radius: 11px;
+}
+
+.boxed-list > row:last-child,
+.card list > row:last-child,
+preferencesgroup > box > row:last-child {
+  border-bottom-left-radius: 11px;
+  border-bottom-right-radius: 11px;
 }
 
 /* Navigation rows are intentionally separated, so each remains its own pill. */
