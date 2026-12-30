@@ -18,7 +18,7 @@ For the intended frosted-glass and rounded-window look, install these two extens
 ## Known issue: workspace corners stick out
 In the workspace switcher (Expo), the square corners of each workspace stick out past the theme's rounded frame. A theme can't fix this, because Cinnamon can only clip to rectangles.
 
-**Rounded Expo** is an optional extension that fixes it by rounding the workspaces to match the frame. It's made for Cinnamon 6.6, and the theme works fine without it. Installing GoldenGlass from **System Settings > Themes** doesn't include it, so get it from the [GoldenGlass repository](https://github.com/legitimate-g/GoldenGlass):
+[**Rounded Expo**](https://github.com/legitimate-g/RoundedExpo) is an optional extension that fixes it by rounding the workspaces to match the frame. It's made for Cinnamon 6.6, and the theme works fine without it. Installing GoldenGlass from **System Settings > Themes** doesn't include it, so get it from the [GoldenGlass repository](https://github.com/legitimate-g/GoldenGlass), which includes a copy:
 
 * **With the installer:** run `bash install.sh` and answer `y` when it offers Rounded Expo, or run `bash install.sh --rounded-expo`.
 * **By hand:** copy the `RoundedExpo@legit` folder into `~/.local/share/cinnamon/extensions/`, then enable **Rounded Expo** in **System Settings > Extensions**.
