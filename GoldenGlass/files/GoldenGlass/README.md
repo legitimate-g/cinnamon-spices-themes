@@ -1,4 +1,7 @@
 # GoldenGlass
+
+![GoldenGlass Preview](thumbnail.png)
+
 A smoked-glass, rounded-corner fork of the **CBlack** theme for Linux Mint (Cinnamon, GTK3, and GTK4/Libadwaita).
 
 ## Features
@@ -14,14 +17,51 @@ For the intended frosted-glass and rounded-window look, install these two extens
 
 ## Installation
 
-Open your terminal and run:
+### Automatic installation (recommended)
 
-    git clone https://github.com
-    cd GoldenGlass
-    chmod +x install.sh
-    ./install.sh
-Then open **System Settings > Themes** and select **GoldenGlass** under **Desktop** and **Applications**.
+Open a terminal and run:
 
+```bash
+git clone https://github.com/legitimate-g/GoldenGlass.git
+cd GoldenGlass
+bash install.sh
+```
+
+The installer copies the complete theme into `~/.themes/GoldenGlass/` and installs the GTK4/Libadwaita stylesheet and its required assets into `~/.config/gtk-4.0/`.
+
+If an existing GTK4 stylesheet is present, it is backed up before being replaced.
+
+After installation, open **System Settings > Themes** and select **GoldenGlass** under **Desktop** and **Applications**.
+
+Close and reopen any GTK4 applications that were already running.
+
+### Manual installation
+
+If the installer cannot run, open a terminal in the cloned or extracted GoldenGlass directory and run:
+
+```bash
+mkdir -p ~/.themes/GoldenGlass
+cp -a cinnamon gtk-2.0 gtk-3.0 gtk-4.0 metacity-1 xfwm4 index.theme ~/.themes/GoldenGlass/
+```
+
+Install GTK4 separately:
+
+```bash
+mkdir -p ~/.config/gtk-4.0
+
+if [ -f ~/.config/gtk-4.0/gtk.css ]; then
+    cp -a ~/.config/gtk-4.0/gtk.css \
+      ~/.config/gtk-4.0/gtk.css.backup-$(date +%Y%m%d-%H%M%S)
+fi
+
+cp -a gtk-4.0/. ~/.config/gtk-4.0/
+```
+
+Then select **GoldenGlass** in **System Settings > Themes** under **Desktop** and **Applications**.
+
+### Recommended extensions
+
+For the intended frosted-glass and rounded-window appearance, install **Blur Cinnamon** and **Rounded Corners** from **System Settings > Extensions > Download**. Set the Rounded Corners radius to **16px**.
 ## Usage & Setup (recommended)
 1. Place all applets except menu & grouped window list in top bar.
 2. Place menu & grouped window list in **center** *(green)* area of bottom panel.

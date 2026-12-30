@@ -2406,7 +2406,7 @@ row.activatable:selected.has-open-popup, row.activatable:selected:hover {
   background-color: #135bad; }
 
 .app-notification {
-  padding: 10px;
+  padding: 8px;
   color: #dbdbdb;
   background-color: #353535;
   background-clip: border-box;
@@ -3549,9 +3549,7 @@ button.documents-load-more {
   background-image: linear-gradient(to bottom, #404040, #404040); }
 
 .content-view.document-page {
-  border-style: solid;
-  border-width: 3px 3px 6px 4px;
-  border-image: url("assets/thumbnail-frame.png") 3 3 6 4; }
+  border: 1px solid #292929; }
 
 TotemGrilo.vertical GdMainView.frame {
   border-width: 0; }
